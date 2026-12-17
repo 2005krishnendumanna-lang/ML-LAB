@@ -1,0 +1,28 @@
+
+import pandas as pd
+
+data = {
+    'Student Name': ['Rahul', 'Amit', 'Riya', 'Suman', 'Priya'],
+    'Roll Number': [101, 102, 103, 104, 105],
+    'Marks': [95, 75, 82, 55, 68],
+    'Attendance': [90, 85, 95, 80, 92]
+}
+
+df = pd.DataFrame(data)
+
+# Dynamically calculate Grade
+def calculate_grade(marks):
+    if marks > 90:
+        return 'O'
+    elif marks >= 80:
+        return 'E'
+    elif marks >= 70:
+        return 'A'
+    elif marks >= 60:
+        return 'B'
+    else:
+        return 'F'
+
+df['Grade'] = df['Marks'].apply(calculate_grade)
+
+print(df)
