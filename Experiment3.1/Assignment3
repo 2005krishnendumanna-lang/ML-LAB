@@ -1,0 +1,38 @@
+
+import numpy as np
+from sklearn.preprocessing import StandardScaler, MinMaxScaler
+
+# Create dataset
+data = np.array([
+    [25, 25000],
+    [30, 35000],
+    [35, 45000],
+    [40, 55000],
+    [45, 65000]
+])
+
+print("Original Data:")
+print(data)
+
+# StandardScaler
+standard = StandardScaler()
+standard_data = standard.fit_transform(data)
+
+print("\nStandardScaler Output:")
+print(standard_data)
+
+# MinMaxScaler
+minmax = MinMaxScaler()
+minmax_data = minmax.fit_transform(data)
+
+print("\nMinMaxScaler Output:")
+print(minmax_data)
+
+# Compare numerical ranges
+print("\nStandardScaler Range:")
+print("Minimum:", standard_data.min(axis=0))
+print("Maximum:", standard_data.max(axis=0))
+
+print("\nMinMaxScaler Range:")
+print("Minimum:", minmax_data.min(axis=0))
+print("Maximum:", minmax_data.max(axis=0))
