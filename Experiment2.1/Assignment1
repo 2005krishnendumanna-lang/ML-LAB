@@ -1,0 +1,40 @@
+
+import numpy as np
+import pandas as pd
+from sklearn.datasets import load_wine
+
+# Load Wine dataset
+wine = load_wine()
+
+# Create DataFrame
+df = pd.DataFrame(wine.data, columns=wine.feature_names)
+
+# Add target column
+df["Target"] = wine.target
+
+# Display first five records
+print("--- First Five Records ---")
+print(df.head())
+
+# Dataset information
+print("\n--- Dataset Information ---")
+df.info()
+
+# Statistical summary
+print("\n--- Statistical Summary ---")
+print(df.describe())
+
+# Check missing values
+print("\n--- Missing Values ---")
+print(df.isnull().sum())
+
+# Dataset shape
+print("\nDataset Shape:", df.shape)
+
+# Column names
+print("\nColumn Names:")
+print(df.columns)
+
+# Class distribution
+print("\n--- Class Distribution ---")
+print(df["Target"].value_counts())
