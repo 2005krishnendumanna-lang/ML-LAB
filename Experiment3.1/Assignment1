@@ -1,0 +1,49 @@
+
+import numpy as np
+import pandas as pd
+
+from sklearn.impute import SimpleImputer
+from sklearn.preprocessing import StandardScaler, OneHotEncoder
+from sklearn.compose import ColumnTransformer
+from sklearn.pipeline import Pipeline
+
+# Create synthetic dataset
+data = {
+    'Age': [25, 30, np.nan, 40, 35],
+    'Salary': [25000, 35000, 45000, np.nan, 55000],
+    'Department': ['IT', 'HR', 'IT', np.nan, 'Sales'],
+    'Experience': [2, 5, 7, 10, np.nan]
+}
+
+df = pd.DataFrame(data)
+
+print("Original Dataset:")
+print(df)
+
+# Define columns
+num_cols = ['Age', 'Salary', 'Experience']
+cat_cols = ['Department']
+
+# Numerical preprocessing
+num_pipeline = Pipeline([
+    ('imputer', SimpleImputer(strategy='mean')),
+    ('scaler', StandardScaler())
+])
+
+# Categorical preprocessing
+cat_pipeline = Pipeline([
+    ('imputer', SimpleImputer(strategy='most_frequent')),
+    ('encoder', OneHotEncoder(handle_unknown='ignore'))
+])
+
+# Combine pipelines
+preprocessor = ColumnTransformer([
+    ('num', num_pipeline, num_cols),
+    ('cat', cat_pipeline, cat_cols)
+])
+
+# Preprocess dataset
+result = preprocessor.fit_transform(df)
+
+print("\nPreprocessed Dataset:")
+print(result)
