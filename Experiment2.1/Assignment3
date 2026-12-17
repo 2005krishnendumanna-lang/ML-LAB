@@ -1,0 +1,38 @@
+
+import pandas as pd
+import matplotlib.pyplot as plt
+import seaborn as sns
+from sklearn.datasets import load_wine
+
+# Load Wine dataset
+wine = load_wine()
+
+# Create DataFrame
+df = pd.DataFrame(wine.data, columns=wine.feature_names)
+
+# Calculate correlation matrix
+corr = df.corr()
+
+# Plot heatmap
+plt.figure(figsize=(12, 8))
+
+sns.heatmap(corr, annot=True, cmap="coolwarm",
+            fmt=".2f", linewidths=0.5)
+
+plt.title("Correlation Heatmap of Wine Dataset")
+plt.tight_layout()
+plt.show()
+
+# Find strongest positive correlation
+upper = corr.where(
+    __import__('numpy').triu(
+        __import__('numpy').ones(corr.shape), k=1
+    ).astype(bool)
+)
+
+pair = upper.stack().idxmax()
+
+print("Strongest Positive Correlation:")
+print(pair)
+
+print("Correlation Value:", upper.stack().max())
