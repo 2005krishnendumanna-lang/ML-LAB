@@ -1,0 +1,54 @@
+
+# Decision Tree - Gini vs Entropy
+
+from sklearn.tree import DecisionTreeClassifier, plot_tree
+import matplotlib.pyplot as plt
+
+# Gini criterion
+model_gini = DecisionTreeClassifier(
+    criterion="gini",
+    max_depth=3,
+    random_state=42
+)
+
+model_gini.fit(X_train, y_train)
+
+# Entropy criterion
+model_entropy = DecisionTreeClassifier(
+    criterion="entropy",
+    max_depth=3,
+    random_state=42
+)
+
+model_entropy.fit(X_train, y_train)
+
+# Calculate accuracy
+gini_accuracy = model_gini.score(X_test, y_test)
+entropy_accuracy = model_entropy.score(X_test, y_test)
+
+print("Gini Accuracy:", gini_accuracy)
+print("Entropy Accuracy:", entropy_accuracy)
+
+# Plot both trees
+plt.figure(figsize=(20, 8))
+
+plt.subplot(1, 2, 1)
+plot_tree(
+    model_gini,
+    feature_names=data.feature_names,
+    class_names=data.target_names,
+    filled=True
+)
+plt.title("Decision Tree - Gini")
+
+plt.subplot(1, 2, 2)
+plot_tree(
+    model_entropy,
+    feature_names=data.feature_names,
+    class_names=data.target_names,
+    filled=True
+)
+plt.title("Decision Tree - Entropy")
+
+plt.tight_layout()
+plt.show()
