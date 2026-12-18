@@ -1,0 +1,70 @@
+
+# Execution Time Comparison
+# Hierarchical Clustering vs K-Means
+
+import time
+import numpy as np
+import matplotlib.pyplot as plt
+
+from sklearn.datasets import make_blobs
+from sklearn.cluster import KMeans, AgglomerativeClustering
+from sklearn.preprocessing import StandardScaler
+
+# Generate larger dataset
+X, y = make_blobs(
+    n_samples=2000,
+    centers=5,
+    n_features=2,
+    random_state=42
+)
+
+# Feature scaling
+scaler = StandardScaler()
+X_scaled = scaler.fit_transform(X)
+
+# K-Means Clustering
+start_time = time.time()
+
+kmeans = KMeans(
+    n_clusters=5,
+    random_state=42,
+    n_init=10
+)
+
+kmeans.fit(X_scaled)
+
+kmeans_time = time.time() - start_time
+
+# Hierarchical Clustering
+start_time = time.time()
+
+hierarchical = AgglomerativeClustering(
+    n_clusters=5,
+    linkage='ward'
+)
+
+hierarchical.fit(X_scaled)
+
+hierarchical_time = time.time() - start_time
+
+# Display execution time
+print("Execution Time Comparison")
+print("--------------------------")
+
+print("K-Means Time:",
+      round(kmeans_time, 4), "seconds")
+
+print("Hierarchical Clustering Time:",
+      round(hierarchical_time, 4), "seconds")
+
+# Plot comparison
+algorithms = ['K-Means', 'Hierarchical']
+times = [kmeans_time, hierarchical_time]
+
+plt.bar(algorithms, times)
+
+plt.xlabel("Clustering Algorithms")
+plt.ylabel("Execution Time (Seconds)")
+plt.title("Execution Time Comparison")
+
+plt.show()
