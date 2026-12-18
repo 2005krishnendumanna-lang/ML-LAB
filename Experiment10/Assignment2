@@ -1,0 +1,32 @@
+
+# PCA - Retain 95% Variance
+
+from sklearn.datasets import load_breast_cancer
+from sklearn.preprocessing import StandardScaler
+from sklearn.decomposition import PCA
+
+# Load dataset
+data = load_breast_cancer()
+
+X = data.data
+
+# Feature scaling
+scaler = StandardScaler()
+X_scaled = scaler.fit_transform(X)
+
+# Apply PCA retaining 95% variance
+pca = PCA(n_components=0.95)
+
+X_pca = pca.fit_transform(X_scaled)
+
+# Display results
+print("Original Number of Features:", X.shape[1])
+
+print("Number of Components Kept:",
+      pca.n_components_)
+
+print("Reduced Dataset Shape:",
+      X_pca.shape)
+
+print("Total Variance Retained:",
+      sum(pca.explained_variance_ratio_))
