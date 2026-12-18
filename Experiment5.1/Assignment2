@@ -1,0 +1,31 @@
+
+# Decision Threshold Comparison
+
+from sklearn.metrics import precision_score, recall_score
+
+# Get probability of passing
+y_prob = model.predict_proba(X_test)[:, 1]
+
+# Different thresholds
+thresholds = [0.3, 0.5, 0.7]
+
+print("Threshold Comparison")
+print("-------------------------------")
+
+for threshold in thresholds:
+
+    # Apply threshold
+    y_threshold = (y_prob >= threshold).astype(int)
+
+    # Calculate Precision and Recall
+    precision = precision_score(
+        y_test, y_threshold, zero_division=0
+    )
+
+    recall = recall_score(
+        y_test, y_threshold, zero_division=0
+    )
+
+    print("\nThreshold:", threshold)
+    print("Precision:", precision)
+    print("Recall:", recall)
