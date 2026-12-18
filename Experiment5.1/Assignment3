@@ -1,0 +1,45 @@
+
+# ROC Curve and AUC Score
+
+import matplotlib.pyplot as plt
+
+from sklearn.metrics import (
+    roc_curve,
+    roc_auc_score
+)
+
+# Get prediction probabilities
+y_prob = model.predict_proba(X_test)[:, 1]
+
+# Calculate ROC values
+fpr, tpr, thresholds = roc_curve(y_test, y_prob)
+
+# Calculate AUC
+auc = roc_auc_score(y_test, y_prob)
+
+# Plot ROC Curve
+plt.figure(figsize=(7, 5))
+
+plt.plot(
+    fpr, tpr,
+    color='blue',
+    label='ROC Curve (AUC = %.2f)' % auc
+)
+
+# Random prediction line
+plt.plot(
+    [0, 1], [0, 1],
+    color='red',
+    linestyle='--',
+    label='Random Classifier'
+)
+
+plt.xlabel("False Positive Rate")
+plt.ylabel("True Positive Rate")
+plt.title("ROC Curve - Logistic Regression")
+
+plt.legend()
+plt.grid()
+plt.show()
+
+print("AUC Score:", auc)
