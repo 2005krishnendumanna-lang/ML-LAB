@@ -1,0 +1,66 @@
+
+# Training and Testing Accuracy vs Tree Depth
+
+import matplotlib.pyplot as plt
+from sklearn.tree import DecisionTreeClassifier
+
+# Different depths
+depths = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, None]
+
+train_accuracy = []
+test_accuracy = []
+
+for depth in depths:
+
+    model = DecisionTreeClassifier(
+        max_depth=depth,
+        random_state=42
+    )
+
+    # Train model
+    model.fit(X_train, y_train)
+
+    # Calculate training accuracy
+    train_acc = model.score(X_train, y_train)
+
+    # Calculate testing accuracy
+    test_acc = model.score(X_test, y_test)
+
+    train_accuracy.append(train_acc)
+    test_accuracy.append(test_acc)
+
+    print("Depth:", depth)
+    print("Training Accuracy:", train_acc)
+    print("Testing Accuracy:", test_acc)
+    print()
+
+# Convert None into a label for plotting
+depth_labels = [
+    str(d) if d is not None else "None"
+    for d in depths
+]
+
+# Plot graph
+plt.figure(figsize=(9, 5))
+
+plt.plot(
+    depth_labels,
+    train_accuracy,
+    marker='o',
+    label='Training Accuracy'
+)
+
+plt.plot(
+    depth_labels,
+    test_accuracy,
+    marker='o',
+    label='Testing Accuracy'
+)
+
+plt.xlabel("Tree Depth")
+plt.ylabel("Accuracy")
+plt.title("Training vs Testing Accuracy")
+
+plt.legend()
+plt.grid()
+plt.show()
