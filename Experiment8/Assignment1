@@ -1,0 +1,49 @@
+
+# K-Means Clustering - Mall Customer Segmentation
+
+import pandas as pd
+import matplotlib.pyplot as plt
+
+from sklearn.cluster import KMeans
+from sklearn.preprocessing import StandardScaler
+
+# Load dataset
+df = pd.read_csv("Mall_Customers.csv")
+
+# Select features
+X = df[['Annual Income (k$)', 'Spending Score (1-100)']]
+
+# Feature scaling
+scaler = StandardScaler()
+X_scaled = scaler.fit_transform(X)
+
+# Apply K-Means
+kmeans = KMeans(
+    n_clusters=5,
+    random_state=42,
+    n_init=10
+)
+
+df['Cluster'] = kmeans.fit_predict(X_scaled)
+
+# Display results
+print("Customer Segmentation:")
+print(df[['Annual Income (k$)',
+          'Spending Score (1-100)',
+          'Cluster']].head(10))
+
+# Plot clusters
+plt.figure(figsize=(8, 5))
+
+plt.scatter(
+    X_scaled[:, 0],
+    X_scaled[:, 1],
+    c=df['Cluster'],
+    cmap='viridis'
+)
+
+plt.xlabel("Annual Income (Scaled)")
+plt.ylabel("Spending Score (Scaled)")
+plt.title("Mall Customer Segmentation using K-Means")
+
+plt.show()
