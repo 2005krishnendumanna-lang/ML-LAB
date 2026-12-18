@@ -1,0 +1,66 @@
+
+# Silhouette Score Comparison
+
+import pandas as pd
+import matplotlib.pyplot as plt
+
+from sklearn.cluster import KMeans
+from sklearn.preprocessing import StandardScaler
+from sklearn.metrics import silhouette_score
+
+# Load dataset
+df = pd.read_csv("Mall_Customers.csv")
+
+# Select features
+X = df[['Annual Income (k$)', 'Spending Score (1-100)']]
+
+# Feature scaling
+scaler = StandardScaler()
+X_scaled = scaler.fit_transform(X)
+
+# Different K values
+k_values = [2, 3, 4, 5]
+
+silhouette_scores = []
+
+print("Silhouette Score Comparison")
+print("----------------------------")
+
+for k in k_values:
+
+    kmeans = KMeans(
+        n_clusters=k,
+        random_state=42,
+        n_init=10
+    )
+
+    labels = kmeans.fit_predict(X_scaled)
+
+    score = silhouette_score(X_scaled, labels)
+
+    silhouette_scores.append(score)
+
+    print("K =", k)
+    print("Silhouette Score =", score)
+    print()
+
+# Find best K
+best_k = k_values[silhouette_scores.index(max(silhouette_scores))]
+
+print("Best K value:", best_k)
+print("Highest Silhouette Score:", max(silhouette_scores))
+
+# Plot graph
+plt.plot(
+    k_values,
+    silhouette_scores,
+    marker='o'
+)
+
+plt.xlabel("Number of Clusters (K)")
+plt.ylabel("Silhouette Score")
+plt.title("K vs Silhouette Score")
+
+plt.xticks(k_values)
+plt.grid()
+plt.show()
