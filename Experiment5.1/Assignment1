@@ -1,0 +1,46 @@
+
+# Logistic Regression - Student Pass/Fail Prediction
+
+import pandas as pd
+from sklearn.model_selection import train_test_split
+from sklearn.linear_model import LogisticRegression
+from sklearn.metrics import accuracy_score, confusion_matrix, classification_report
+
+# Create custom dataset
+data = {
+    'Study_Hours': [1, 2, 3, 4, 5, 6, 7, 8, 2, 3,
+                    5, 6, 7, 8, 9, 1, 4, 6, 9, 10],
+    'Attendance': [40, 45, 50, 55, 60, 65, 70, 85, 50, 55,
+                   75, 80, 85, 90, 95, 35, 60, 70, 95, 98],
+    'Result': [0, 0, 0, 0, 1, 1, 1, 1, 0, 0,
+               1, 1, 1, 1, 1, 0, 0, 1, 1, 1]
+}
+
+df = pd.DataFrame(data)
+
+# Features and target
+X = df[['Study_Hours', 'Attendance']]
+y = df['Result']
+
+# Split dataset
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.3, random_state=42, stratify=y
+)
+
+# Create Logistic Regression model
+model = LogisticRegression()
+model.fit(X_train, y_train)
+
+# Prediction
+y_pred = model.predict(X_test)
+
+# Display results
+print("Actual Results:", list(y_test))
+print("Predicted Results:", list(y_pred))
+
+print("Accuracy:", accuracy_score(y_test, y_pred))
+print("Confusion Matrix:")
+print(confusion_matrix(y_test, y_pred))
+
+print("Classification Report:")
+print(classification_report(y_test, y_pred))
