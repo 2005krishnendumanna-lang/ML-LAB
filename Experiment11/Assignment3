@@ -1,0 +1,38 @@
+
+from sklearn.datasets import load_iris
+from sklearn.model_selection import StratifiedKFold, cross_val_score
+from sklearn.neighbors import KNeighborsClassifier
+from sklearn.svm import SVC
+
+# Load dataset
+data = load_iris()
+X = data.data
+y = data.target
+
+# Same CV strategy for both models
+cv = StratifiedKFold(
+    n_splits=5,
+    shuffle=True,
+    random_state=42
+)
+
+# Create classifiers
+knn = KNeighborsClassifier(n_neighbors=5)
+svm = SVC(kernel='linear')
+
+# Evaluate KNN
+knn_scores = cross_val_score(
+    knn, X, y, cv=cv, scoring='accuracy'
+)
+
+# Evaluate SVM
+svm_scores = cross_val_score(
+    svm, X, y, cv=cv, scoring='accuracy'
+)
+
+# Display results
+print("KNN Accuracy:", knn_scores)
+print("KNN Mean Accuracy:", knn_scores.mean())
+
+print("\nSVM Accuracy:", svm_scores)
+print("SVM Mean Accuracy:", svm_scores.mean())
