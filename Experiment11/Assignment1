@@ -1,0 +1,30 @@
+
+from sklearn.datasets import load_iris
+from sklearn.model_selection import cross_val_score
+from sklearn.tree import DecisionTreeClassifier
+import time
+
+# Load dataset
+data = load_iris()
+X = data.data
+y = data.target
+
+model = DecisionTreeClassifier(random_state=42)
+
+# 5-Fold Cross Validation
+start = time.time()
+scores5 = cross_val_score(model, X, y, cv=5)
+time5 = time.time() - start
+
+# 10-Fold Cross Validation
+start = time.time()
+scores10 = cross_val_score(model, X, y, cv=10)
+time10 = time.time() - start
+
+print("5-Fold Accuracy:", scores5)
+print("Mean Accuracy:", scores5.mean())
+print("Execution Time:", time5)
+
+print("\n10-Fold Accuracy:", scores10)
+print("Mean Accuracy:", scores10.mean())
+print("Execution Time:", time10)
